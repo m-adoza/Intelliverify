@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About – IntelliVerify</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <style>
+        :root {
+            --iv-bg: #f7f8fa;
+            --iv-bg-muted: #eef0f3;
+            --iv-border: #e5e7eb;
+            --iv-text: #111827;
+            --iv-text-2: #4b5563;
+            --iv-text-3: #6b7280;
+            --iv-text-inverse: #ffffff;
+            --iv-accent: #0d6efd;
+            --iv-accent-2: #0b5ed7;
+            --iv-success: #198754;
+            --iv-danger: #dc3545;
+            --iv-warning: #ffc107;
+            --iv-r-sm: 8px;
+            --iv-r-md: 12px;
+            --iv-r-lg: 16px;
+            --iv-s-1: 4px;
+            --iv-s-2: 8px;
+            --iv-s-3: 12px;
+            --iv-s-4: 16px;
+            --iv-s-5: 20px;
+            --iv-s-6: 24px;
+            --iv-s-8: 32px;
+            --iv-s-10: 40px;
+            --iv-s-12: 48px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+            background: var(--iv-bg);
+            color: var(--iv-text);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+        img { max-width: 100%; display: block; }
+
+        /* ---------- Buttons ---------- */
+        .iv-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 9px 16px;
+            border-radius: var(--iv-r-sm);
+            font-family: inherit;
+            font-size: 13.5px;
+            font-weight: 600;
+            line-height: 1;
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            white-space: nowrap;
+        }
+        .iv-btn-primary { background: var(--iv-accent); color: #fff; }
+        .iv-btn-primary:hover { background: var(--iv-accent-2); transform: translateY(-1px); }
+        .iv-btn-secondary { background: #fff; color: var(--iv-text); border-color: var(--iv-border); }
+        .iv-btn-secondary:hover { background: var(--iv-bg-muted); }
+        .iv-btn-lg { padding: 12px 22px; font-size: 14.5px; }
+
+        /* ---------- Layout ---------- */
+        .landing-wrap {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: var(--iv-s-6) var(--iv-s-5);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        .page-main { flex: 1; }
+
+        .landing-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: var(--iv-s-4);
+            padding-bottom: var(--iv-s-5);
+            border-bottom: 1px solid var(--iv-border);
+        }
+        .landing-brand {
+            display: flex;
+            align-items: center;
+            gap: var(--iv-s-3);
+            font-size: 15px;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+            color: var(--iv-text);
+        }
+        .landing-brand-mark {
+            width: 32px; height: 32px;
+            border-radius: var(--iv-r-sm);
+            background: var(--iv-accent);
+            color: var(--iv-text-inverse);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 14px;
+        }
+        .landing-nav-links {
+            display: flex;
+            align-items: center;
+            gap: var(--iv-s-2);
+        }
+        .landing-nav-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 12px;
+            border-radius: var(--iv-r-sm);
+            font-size: 13.5px;
+            font-weight: 500;
+            color: var(--iv-text-2);
+            transition: color 0.15s, background 0.15s;
+        }
+        .landing-nav-link:hover { color: var(--iv-text); background: var(--iv-bg-muted); }
+        .landing-nav-link.is-active { color: var(--iv-text); background: var(--iv-bg-muted); }
+
+        /* ---------- Hero ---------- */
+        .page-hero {
+            padding: var(--iv-s-10) 0 var(--iv-s-8);
+            text-align: center;
+            border-bottom: 1px solid var(--iv-border);
+        }
+        .landing-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 12px;
+            border-radius: 999px;
+            background: var(--iv-bg-muted);
+            border: 1px solid var(--iv-border);
+            font-size: 12px;
+            color: var(--iv-text-2);
+            margin-bottom: var(--iv-s-4);
+        }
+        .landing-eyebrow-dot {
+            width: 6px; height: 6px;
+            border-radius: 50%;
+            background: var(--iv-success);
+        }
+        .page-hero h1 {
+            font-size: clamp(28px, 4.5vw, 42px);
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            line-height: 1.15;
+            margin-bottom: var(--iv-s-4);
+        }
+        .h1-accent { color: var(--iv-text-3); }
+        .page-hero p {
+            color: var(--iv-text-2);
+            max-width: 620px;
+            margin: 0 auto;
+            font-size: 15.5px;
+        }
+
+        /* ---------- Sections ---------- */
+        .section { padding: var(--iv-s-10) 0; }
+        .section-title {
+            font-size: 21px;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: var(--iv-s-2);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .section-title i { color: var(--iv-accent); font-size: 18px; }
+        .section-title.center { justify-content: center; }
+        .section-sub {
+            color: var(--iv-text-3);
+            font-size: 14px;
+            max-width: 640px;
+            margin-bottom: var(--iv-s-6);
+        }
+        .section-sub.center { text-align: center; margin-left: auto; margin-right: auto; }
+
+        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--iv-s-4); }
+        .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--iv-s-4); }
+
+        .card {
+            background: #fff;
+            border: 1px solid var(--iv-border);
+            border-radius: var(--iv-r-lg);
+            padding: var(--iv-s-6);
+            transition: all 0.2s ease;
+        }
+        .card:hover { transform: translateY(-3px); box-shadow: 0 10px 28px rgba(17,24,39,0.06); }
+        .card-icon { font-size: 22px; color: var(--iv-accent); margin-bottom: var(--iv-s-3); display: block; }
+        .card-icon.icon-danger { color: var(--iv-danger); }
+        .card-icon.icon-success { color: var(--iv-success); }
+        .card h3 { font-size: 15px; font-weight: 600; margin-bottom: var(--iv-s-2); }
+        .card p { font-size: 13.5px; color: var(--iv-text-2); line-height: 1.65; }
+
+        /* ---------- Tech stack ---------- */
+        .tech-stack { display: flex; flex-wrap: wrap; gap: 10px; }
+        .tech-stack span {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: #fff;
+            border: 1px solid var(--iv-border);
+            padding: 7px 14px;
+            border-radius: 999px;
+            font-size: 12.5px;
+            font-weight: 500;
+            color: var(--iv-text-2);
+        }
+        .tech-stack span i { color: var(--iv-accent); }
+
+        /* ---------- Developers ---------- */
+        .dev-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--iv-s-4); }
+        .dev-card {
+            background: #fff;
+            border: 1px solid var(--iv-border);
+            border-radius: var(--iv-r-lg);
+            padding: var(--iv-s-6);
+            text-align: center;
+            transition: all 0.2s ease;
+        }
+        .dev-card:hover { border-color: var(--iv-accent); transform: translateY(-3px); box-shadow: 0 10px 28px rgba(17,24,39,0.06); }
+        .dev-avatar {
+            width: 76px; height: 76px;
+            border-radius: 50%;
+            background: var(--iv-accent);
+            color: #fff;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 24px; font-weight: 700;
+            margin: 0 auto var(--iv-s-3);
+            letter-spacing: -0.02em;
+        }
+        .dev-avatar.gold { background: var(--iv-warning); color: var(--iv-text); }
+        .dev-card h3 { font-size: 15px; font-weight: 600; }
+        .dev-matric { color: var(--iv-text-3); font-size: 12px; margin-top: 2px; }
+        .dev-role {
+            color: var(--iv-accent);
+            font-weight: 600;
+            font-size: 12.5px;
+            margin-top: 6px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .dev-divider { width: 40px; height: 3px; background: var(--iv-accent); border-radius: 2px; margin: var(--iv-s-3) auto; }
+        .dev-bio { font-size: 13px; color: var(--iv-text-2); line-height: 1.7; text-align: left; }
+        .dev-contact {
+            margin-top: var(--iv-s-4);
+            padding-top: var(--iv-s-4);
+            border-top: 1px solid var(--iv-border);
+            font-size: 12.5px;
+            color: var(--iv-text-2);
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            text-align: left;
+        }
+        .dev-contact div { display: flex; align-items: center; gap: 8px; }
+        .dev-contact i { color: var(--iv-accent); width: 14px; text-align: center; }
+
+        /* ---------- Project card ---------- */
+        .project-card {
+            max-width: 820px;
+            margin: 0 auto;
+            background: #fff;
+            border: 1px solid var(--iv-border);
+            border-radius: var(--iv-r-lg);
+            padding: var(--iv-s-8);
+        }
+        .project-title {
+            text-align: center;
+            font-weight: 600;
+            font-size: 14.5px;
+            color: var(--iv-text);
+            line-height: 1.5;
+        }
+        .project-divider { height: 1px; background: var(--iv-border); margin: var(--iv-s-4) 0; }
+        .project-card p { font-size: 13.5px; color: var(--iv-text-2); line-height: 1.75; margin-bottom: var(--iv-s-3); }
+        .project-card p:last-child { margin-bottom: 0; }
+
+        /* ---------- Footer ---------- */
+        .landing-footer {
+            padding-top: var(--iv-s-6);
+            border-top: 1px solid var(--iv-border);
+            font-size: 12.5px;
+            color: var(--iv-text-3);
+            text-align: center;
+            margin-top: var(--iv-s-8);
+        }
+        .landing-footer-links { display: flex; justify-content: center; gap: 18px; margin-bottom: 10px; }
+        .landing-footer-links a { color: var(--iv-text-2); font-size: 12.5px; transition: color 0.15s; }
+        .landing-footer-links a:hover { color: var(--iv-text); }
+
+        @media (max-width: 860px) {
+            .grid-3 { grid-template-columns: 1fr; }
+            .grid-2 { grid-template-columns: 1fr; }
+            .dev-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 760px) {
+            .landing-nav { flex-wrap: wrap; gap: 10px; }
+            .landing-nav-links { flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
+            .landing-nav-link { padding: 6px 10px; font-size: 13px; }
+            .landing-nav-links .iv-btn span { display: none; }
+            .landing-nav-links .iv-btn { padding: 0 10px; }
+            .project-card { padding: var(--iv-s-5); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="landing-wrap">
+
+    <nav class="landing-nav">
+        <a href="/index.html" class="landing-brand">
+            <span class="landing-brand-mark"><i class="fas fa-shield-alt"></i></span>
+            IntelliVerify
+        </a>
+        <div class="landing-nav-links" id="navLinks">
+            <a href="/index.html" class="landing-nav-link">Home</a>
+            <a href="/about.html" class="landing-nav-link is-active">About</a>
+            <a href="/contact.html" class="landing-nav-link">Contact</a>
+            <a href="/login.html" class="iv-btn iv-btn-secondary">
+                <i class="fas fa-sign-in-alt"></i> <span>Sign in</span>
+            </a>
+            <a href="/register.html" class="iv-btn iv-btn-primary">
+                <i class="fas fa-user-plus"></i> <span>Create account</span>
+            </a>
+        </div>
+    </nav>
+
+    <section class="page-hero">
+        <div class="landing-eyebrow">
+            <span class="landing-eyebrow-dot"></span>
+            About the platform
+        </div>
+        <h1>About <span class="h1-accent">IntelliVerify</span></h1>
+        <p>An intelligent final year project topic approval and plagiarism detection system designed to transform academic project management.</p>
+    </section>
+
+    <main class="page-main">
+
+        <!-- Mission / Vision / Values -->
+        <section class="section">
+            <div class="grid-3">
+                <div class="card">
+                    <i class="fas fa-bullseye card-icon"></i>
+                    <h3>Our Mission</h3>
+                    <p>To simplify and secure the final year project approval process through intelligent automation, ensuring originality, transparency, and academic integrity in higher education institutions across Nigeria and beyond.</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-eye card-icon"></i>
+                    <h3>Our Vision</h3>
+                    <p>To become the leading academic project management platform across universities in Africa, powered by artificial intelligence and designed for the future of education and research.</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-gem card-icon"></i>
+                    <h3>Core Values</h3>
+                    <p>Integrity, innovation, transparency, and excellence. We believe in using technology to uphold academic standards, empower students, and foster a culture of originality in research.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Problem & Solution -->
+        <section class="section">
+            <div class="grid-2">
+                <div class="card">
+                    <i class="fas fa-exclamation-triangle card-icon icon-danger"></i>
+                    <h3>The Problem</h3>
+                    <p>Many universities still rely on manual, paper-based processes for final year project topic approval. This leads to duplicated research topics, slow review cycles, lost records, inconsistent supervision, and a lack of effective plagiarism detection. These challenges undermine academic integrity and create unnecessary stress for students and supervisors alike.</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-check-circle card-icon icon-success"></i>
+                    <h3>The Solution</h3>
+                    <p>IntelliVerify digitizes the entire project topic approval workflow. Students submit topics online, supervisors review them with ease, administrators approve or reject them, and an intelligent plagiarism detection engine analyses submissions in real-time — all within a secure, user-friendly platform.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Technology -->
+        <section class="section">
+            <h2 class="section-title"><i class="fas fa-code"></i> Built with Modern Technology</h2>
+            <p class="section-sub">IntelliVerify is built on a robust, scalable, and cloud-native architecture designed for future AI expansion and university-wide adoption.</p>
+            <div class="tech-stack">
+                <span><i class="fab fa-html5"></i> HTML5</span>
+                <span><i class="fab fa-css3-alt"></i> CSS3</span>
+                <span><i class="fab fa-js"></i> JavaScript (ES6)</span>
+                <span><i class="fas fa-database"></i> Supabase PostgreSQL</span>
+                <span><i class="fas fa-shield-alt"></i> Supabase Auth</span>
+                <span><i class="fas fa-cloud"></i> Supabase Storage</span>
+                <span><i class="fas fa-robot"></i> TF-IDF &amp; Cosine Similarity</span>
+                <span><i class="fab fa-github"></i> GitHub Pages / Netlify</span>
+                <span><i class="fas fa-microchip"></i> AI-Ready Architecture</span>
+            </div>
+        </section>
+
+        <!-- Developers -->
+        <section class="section">
+            <h2 class="section-title center"><i class="fas fa-users"></i> Meet the Developers</h2>
+            <p class="section-sub center">IntelliVerify was designed and developed by two passionate computer science students as their final year project, with a vision to transform academic project management.</p>
+
+            <div class="dev-grid">
+                <!-- Developer 1 -->
+                <div class="dev-card">
+                    <div class="dev-avatar">MA</div>
+                    <h3>Muhammad Adamu Adoza</h3>
+                    <div class="dev-matric">Matric No: U22/FNS/CSC/1146</div>
+                    <div class="dev-role"><i class="fas fa-code"></i> Lead Developer &amp; Project Architect</div>
+                    <div class="dev-divider"></div>
+                    <p class="dev-bio">
+                        Muhammad Adamu Adoza is a final year Computer Science student at <strong>Ibrahim Badamasi Babangida University, Lapai</strong>, Niger State, Nigeria. As the lead developer, he was responsible for the system architecture, frontend design, backend integration, plagiarism detection engine, and overall project coordination. His passion for technology and academic innovation drove the creation of IntelliVerify, aiming to solve the real-world challenges students face during their final year projects.
+                    </p>
+                    <div class="dev-contact">
+                        <div><i class="fas fa-envelope"></i> adoza004@gmail.com</div>
+                        <div><i class="fas fa-phone"></i> +234 808 229 4347</div>
+                        <div><i class="fas fa-phone"></i> +234 706 214 1728</div>
+                    </div>
+                </div>
+
+                <!-- Developer 2 -->
+                <div class="dev-card">
+                    <div class="dev-avatar gold">AM</div>
+                    <h3>Muhammad Abdullahi Muhammad</h3>
+                    <div class="dev-matric">Matric No: U22/FNS/CSC/1085</div>
+                    <div class="dev-role"><i class="fas fa-lightbulb"></i> Ideas &amp; Concept Contributor</div>
+                    <div class="dev-divider"></div>
+                    <p class="dev-bio">
+                        Muhammad Abdullahi Muhammad is a final year Computer Science student at <strong>Ibrahim Badamasi Babangida University, Lapai</strong>, Niger State, Nigeria. His contribution to IntelliVerify was at the ideation and conceptual stage. He helped originate the core idea of automating the final year project topic approval and plagiarism detection workflow, and he provided thoughtful feedback and suggestions that shaped the direction and scope of the system. His creative input and conceptual guidance were instrumental in defining the vision of the platform.
+                    </p>
+                    <div class="dev-contact">
+                        <div><i class="fas fa-envelope"></i> majikinpa300@gmail.com</div>
+                        <div><i class="fas fa-phone"></i> 915 310 1246</div>
+                        <div><i class="fas fa-phone"></i> +234 816 261 2866</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About the project -->
+        <section class="section">
+            <h2 class="section-title center"><i class="fas fa-graduation-cap"></i> About the Project</h2>
+            <div class="project-card">
+                <p class="project-title"><strong>Project Title:</strong> An Intelligent Final Year Project Topic Approval and Plagiarism Detection System</p>
+                <div class="project-divider"></div>
+                <p>This project was undertaken as a final year requirement for the Bachelor of Science (B.Sc.) in Computer Science at Ibrahim Badamasi Babangida University, Lapai, Niger State, Nigeria.</p>
+                <p>The system addresses the critical challenges faced by students, supervisors, and administrators in the final year project topic approval process. By integrating intelligent plagiarism detection using TF-IDF and Cosine Similarity algorithms, IntelliVerify ensures that submitted topics are original and unique. The platform automates the entire workflow — from topic submission and supervisor review to administrator approval and plagiarism checking — all within a secure, user-friendly environment.</p>
+                <p>IntelliVerify is designed to be scalable, cloud-native, and AI-ready, with the potential for future integration of semantic similarity detection, machine learning, and advanced analytics. It represents a significant step towards modernizing academic administration and promoting a culture of integrity and innovation in Nigerian universities.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="landing-footer">
+        <div class="landing-footer-links">
+            <a href="/index.html">Home</a>
+            <a href="/about.html">About</a>
+            <a href="/contact.html">Contact</a>
+        </div>
+        © <span id="yr"></span> IntelliVerify — Final Year Project Verification System
+    </footer>
+
+</div>
+
+<script>
+    document.getElementById('yr').textContent = new Date().getFullYear();
+
+    (async () => {
+        try {
+            if (typeof window.getCurrentUser !== 'function') return;
+            const ctx = await window.getCurrentUser();
+            if (!ctx) return;
+            const role = ctx.profile && ctx.profile.role;
+            const dash =
+                role === 'admin'      ? '/admin/dashboard.html' :
+                role === 'supervisor' ? '/supervisor/dashboard.html' :
+                                        '/student/dashboard.html';
+            const nav = document.getElementById('navLinks');
+            const active = location.pathname.endsWith('about.html');
+            nav.innerHTML = `
+                <a href="/about.html" class="landing-nav-link${active ? ' is-active' : ''}">About</a>
+                <a href="/contact.html" class="landing-nav-link">Contact</a>
+                <a href="${dash}" class="iv-btn iv-btn-primary">
+                    <i class="fas fa-th-large"></i> <span>Dashboard</span>
+                </a>
+            `;
+        } catch (e) { /* no-op */ }
+    })();
+</script>
+
+</body>
+  </html>
