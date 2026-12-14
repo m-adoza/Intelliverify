@@ -4,18 +4,74 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>IntelliVerify — Academic Project Verification</title>
-
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
-
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="/assets/js/core.js"></script>
-
     <style>
-        body { background: var(--iv-bg); }
+        :root {
+            --iv-bg: #f7f8fa;
+            --iv-bg-muted: #eef0f3;
+            --iv-border: #e5e7eb;
+            --iv-text: #111827;
+            --iv-text-2: #4b5563;
+            --iv-text-3: #6b7280;
+            --iv-text-inverse: #ffffff;
+            --iv-accent: #0d6efd;
+            --iv-accent-2: #0b5ed7;
+            --iv-success: #198754;
+            --iv-danger: #dc3545;
+            --iv-r-sm: 8px;
+            --iv-r-md: 12px;
+            --iv-r-lg: 16px;
+            --iv-s-1: 4px;
+            --iv-s-2: 8px;
+            --iv-s-3: 12px;
+            --iv-s-4: 16px;
+            --iv-s-5: 20px;
+            --iv-s-6: 24px;
+            --iv-s-8: 32px;
+            --iv-s-10: 40px;
+            --iv-s-12: 48px;
+        }
 
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+            background: var(--iv-bg);
+            color: var(--iv-text);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+        img { max-width: 100%; display: block; }
+
+        /* ---------- Buttons ---------- */
+        .iv-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 9px 16px;
+            border-radius: var(--iv-r-sm);
+            font-family: inherit;
+            font-size: 13.5px;
+            font-weight: 600;
+            line-height: 1;
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            white-space: nowrap;
+        }
+        .iv-btn-primary { background: var(--iv-accent); color: #fff; }
+        .iv-btn-primary:hover { background: var(--iv-accent-2); transform: translateY(-1px); }
+        .iv-btn-secondary { background: #fff; color: var(--iv-text); border-color: var(--iv-border); }
+        .iv-btn-secondary:hover { background: var(--iv-bg-muted); }
+        .iv-btn-lg { padding: 12px 22px; font-size: 14.5px; }
+
+        /* ---------- Layout ---------- */
         .landing-wrap {
             max-width: 1100px;
             margin: 0 auto;
@@ -29,10 +85,10 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: var(--iv-s-4);
             padding-bottom: var(--iv-s-5);
             border-bottom: 1px solid var(--iv-border);
         }
-
         .landing-brand {
             display: flex;
             align-items: center;
@@ -40,10 +96,8 @@
             font-size: 15px;
             font-weight: 600;
             letter-spacing: -0.01em;
-            text-decoration: none;
             color: var(--iv-text);
         }
-
         .landing-brand-mark {
             width: 32px; height: 32px;
             border-radius: var(--iv-r-sm);
@@ -52,12 +106,26 @@
             display: flex; align-items: center; justify-content: center;
             font-size: 14px;
         }
-
         .landing-nav-links {
             display: flex;
+            align-items: center;
             gap: var(--iv-s-2);
         }
+        .landing-nav-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 12px;
+            border-radius: var(--iv-r-sm);
+            font-size: 13.5px;
+            font-weight: 500;
+            color: var(--iv-text-2);
+            transition: color 0.15s, background 0.15s;
+        }
+        .landing-nav-link:hover { color: var(--iv-text); background: var(--iv-bg-muted); }
+        .landing-nav-link.is-active { color: var(--iv-text); background: var(--iv-bg-muted); }
 
+        /* ---------- Hero ---------- */
         .landing-hero {
             flex: 1;
             display: flex;
@@ -67,7 +135,6 @@
             text-align: center;
             padding: var(--iv-s-12) 0;
         }
-
         .landing-eyebrow {
             display: inline-flex;
             align-items: center;
@@ -80,13 +147,11 @@
             color: var(--iv-text-2);
             margin-bottom: var(--iv-s-5);
         }
-
         .landing-eyebrow-dot {
             width: 6px; height: 6px;
             border-radius: 50%;
             background: var(--iv-success);
         }
-
         .landing-h1 {
             font-size: clamp(28px, 5vw, 46px);
             font-weight: 700;
@@ -95,11 +160,7 @@
             max-width: 720px;
             margin-bottom: var(--iv-s-5);
         }
-
-        .landing-h1-accent {
-            color: var(--iv-text-3);
-        }
-
+        .landing-h1-accent { color: var(--iv-text-3); }
         .landing-lede {
             font-size: 16px;
             line-height: 1.6;
@@ -107,14 +168,12 @@
             max-width: 620px;
             margin-bottom: var(--iv-s-8);
         }
-
         .landing-ctas {
             display: flex;
             gap: var(--iv-s-3);
             flex-wrap: wrap;
             justify-content: center;
         }
-
         .landing-features {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -124,7 +183,6 @@
             border-top: 1px solid var(--iv-border);
             width: 100%;
         }
-
         .landing-feature-icon {
             width: 36px; height: 36px;
             border-radius: var(--iv-r-sm);
@@ -133,17 +191,10 @@
             color: var(--iv-text-2);
             margin-bottom: var(--iv-s-3);
         }
+        .landing-feature-title { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+        .landing-feature-text { font-size: 13px; color: var(--iv-text-3); line-height: 1.5; }
 
-        .landing-feature-title {
-            font-size: 14px; font-weight: 600;
-            margin-bottom: 4px;
-        }
-
-        .landing-feature-text {
-            font-size: 13px; color: var(--iv-text-3);
-            line-height: 1.5;
-        }
-
+        /* ---------- Footer ---------- */
         .landing-footer {
             padding-top: var(--iv-s-6);
             border-top: 1px solid var(--iv-border);
@@ -151,11 +202,19 @@
             color: var(--iv-text-3);
             text-align: center;
         }
+        .landing-footer-links { display: flex; justify-content: center; gap: 18px; margin-bottom: 10px; }
+        .landing-footer-links a { color: var(--iv-text-2); font-size: 12.5px; transition: color 0.15s; }
+        .landing-footer-links a:hover { color: var(--iv-text); }
 
-        @media (max-width: 700px) {
-            .landing-features { grid-template-columns: 1fr; }
+        @media (max-width: 760px) {
+            .landing-nav { flex-wrap: wrap; gap: 10px; }
+            .landing-nav-links { flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
+            .landing-nav-link { padding: 6px 10px; font-size: 13px; }
             .landing-nav-links .iv-btn span { display: none; }
             .landing-nav-links .iv-btn { padding: 0 10px; }
+        }
+        @media (max-width: 700px) {
+            .landing-features { grid-template-columns: 1fr; }
         }
     </style>
 </head>
@@ -169,6 +228,9 @@
             IntelliVerify
         </a>
         <div class="landing-nav-links" id="navLinks">
+            <a href="/index.html" class="landing-nav-link is-active">Home</a>
+            <a href="/about.html" class="landing-nav-link">About</a>
+            <a href="/contact.html" class="landing-nav-link">Contact</a>
             <a href="/login.html" class="iv-btn iv-btn-secondary">
                 <i class="fas fa-sign-in-alt"></i> <span>Sign in</span>
             </a>
@@ -231,6 +293,11 @@
     </section>
 
     <footer class="landing-footer">
+        <div class="landing-footer-links">
+            <a href="/index.html">Home</a>
+            <a href="/about.html">About</a>
+            <a href="/contact.html">Contact</a>
+        </div>
         © <span id="yr"></span> IntelliVerify — Final Year Project Verification System
     </footer>
 
@@ -240,23 +307,25 @@
     document.getElementById('yr').textContent = new Date().getFullYear();
 
     (async () => {
-        // If already logged in, swap the nav links for "Go to dashboard"
-        const ctx = await window.getCurrentUser();
-        if (!ctx) return;
-
-        const role = ctx.profile.role;
-        const dash =
-            role === 'admin'      ? '/admin/dashboard.html' :
-            role === 'supervisor' ? '/supervisor/dashboard.html' :
-                                    '/student/dashboard.html';
-
-        document.getElementById('navLinks').innerHTML = `
-            <a href="${dash}" class="iv-btn iv-btn-primary">
-                <i class="fas fa-th-large"></i> <span>Dashboard</span>
-            </a>
-        `;
+        try {
+            if (typeof window.getCurrentUser !== 'function') return;
+            const ctx = await window.getCurrentUser();
+            if (!ctx) return;
+            const role = ctx.profile && ctx.profile.role;
+            const dash =
+                role === 'admin'      ? '/admin/dashboard.html' :
+                role === 'supervisor' ? '/supervisor/dashboard.html' :
+                                        '/student/dashboard.html';
+            document.getElementById('navLinks').innerHTML = `
+                <a href="/about.html" class="landing-nav-link">About</a>
+                <a href="/contact.html" class="landing-nav-link">Contact</a>
+                <a href="${dash}" class="iv-btn iv-btn-primary">
+                    <i class="fas fa-th-large"></i> <span>Dashboard</span>
+                </a>
+            `;
+        } catch (e) { /* no-op */ }
     })();
 </script>
 
 </body>
-  </html>
+</html>
